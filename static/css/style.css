@@ -1,0 +1,216 @@
+/* ══════════════════════════════════════════
+   Global Daily Monitoring — Dark Theme
+   ══════════════════════════════════════════ */
+
+:root {
+  --bg0:       #080c18;   /* page bg */
+  --bg1:       #0c1121;   /* panel bg */
+  --bg2:       #101628;   /* sub-panel bg */
+  --bg3:       #141c30;   /* thead */
+  --border:    #1e2d4a;
+  --txt:       #c8d8ec;
+  --txt2:      #7090b8;
+  --txt3:      #3a5070;
+  --green:     #00e676;
+  --red:       #ff3d57;
+  --yellow:    #ffd740;
+  --blue:      #40c4ff;
+  --accent:    #2962ff;
+  --font:      'Consolas', 'Courier New', 'Lucida Console', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg0);
+  color: var(--txt);
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.45;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg0); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ══════════════ TOP BAR ══════════════ */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg1);
+  border-bottom: 2px solid var(--accent);
+  padding: 6px 14px;
+  gap: 10px;
+}
+
+.top-bar-left { display: flex; align-items: center; gap: 8px; }
+.top-bar-right { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+
+.title-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+/* Live dot */
+.dot-live {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+.label-muted { color: var(--txt3); }
+.val-yellow  { color: var(--yellow); font-weight: bold; }
+.ms-4        { margin-left: 16px; }
+
+/* ══════════════ LAYOUT ══════════════ */
+.dash-body { padding: 8px; }
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 320px;
+  grid-template-areas: "equity mid charts";
+  gap: 8px;
+  align-items: start;
+}
+
+/* panels */
+.panel {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+}
+.panel-equity { grid-area: equity; }
+.panel-mid    { grid-area: mid; display: flex; flex-direction: column; gap: 8px; }
+.panel-charts { grid-area: charts; display: flex; flex-direction: column; gap: 8px; }
+
+.sub-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px;
+}
+
+/* ── Panel header ── */
+.panel-head {
+  font-size: 10px;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+/* ══════════════ MARKET TABLE ══════════════ */
+.mkt-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mkt-table thead tr {
+  background: var(--bg3);
+}
+
+.mkt-table th {
+  padding: 2px 5px;
+  color: var(--txt3);
+  font-size: 9px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.mkt-table td {
+  padding: 2px 5px;
+  font-size: 11px;
+  border-bottom: 1px solid rgba(30, 45, 74, 0.4);
+  white-space: nowrap;
+}
+
+.mkt-table tr:last-child td { border-bottom: none; }
+
+.mkt-table tbody tr:hover {
+  background: rgba(41, 98, 255, 0.06);
+}
+
+.mkt-table .r { text-align: right; }
+
+/* ── Change colors ── */
+.pos { color: var(--green); }
+.neg { color: var(--red);   }
+.neu { color: var(--txt3);  }
+
+/* loading placeholder */
+.loading {
+  text-align: center;
+  color: var(--txt3);
+  padding: 8px 0;
+  font-size: 10px;
+}
+
+/* ══════════════ CHARTS ══════════════ */
+.chart-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 8px;
+}
+
+.chart-label {
+  font-size: 9px;
+  color: var(--txt2);
+  text-align: center;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.chart-card canvas {
+  max-width: 100%;
+  display: block;
+}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media (max-width: 1200px) {
+  .dash-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "equity mid"
+      "charts charts";
+  }
+  .panel-charts {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .chart-card {
+    flex: 1 1 280px;
+  }
+}
+
+@media (max-width: 720px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "equity"
+      "mid"
+      "charts";
+  }
+}

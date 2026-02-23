@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Daily Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="top-bar">
+  <div class="top-bar-left">
+    <span class="dot-live"></span>
+    <span class="title-text">Global Daily Monitoring</span>
+  </div>
+  <div class="top-bar-right">
+    <span class="label-muted">Last Update&nbsp;</span>
+    <span id="lastUpdate" class="val-yellow">—</span>
+    <span class="label-muted ms-4">Next Update&nbsp;</span>
+    <span id="countdown" class="val-yellow">30</span>
+    <span class="label-muted">s</span>
+  </div>
+</header>
+
+<!-- ══════════════ BODY ══════════════ -->
+<main class="dash-body">
+  <div class="dash-grid">
+
+    <!-- ── LEFT: Equity ── -->
+    <section class="panel panel-equity">
+      <div class="panel-head">📈 주요 주가지수</div>
+      <table class="mkt-table">
+        <thead><tr>
+          <th>지수</th>
+          <th class="r">현재가</th>
+          <th class="r">전일비</th>
+          <th class="r">등락률</th>
+        </tr></thead>
+        <tbody id="equityTable"><tr><td colspan="4" class="loading">로딩 중…</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- ── MIDDLE: Bond + FX + Commodity + Risk + Stocks ── -->
+    <section class="panel panel-mid">
+
+      <!-- Bond -->
+      <div class="sub-panel">
+        <div class="panel-head">📊 채권 금리</div>
+        <table class="mkt-table">
+          <thead><tr>
+            <th>채권</th>
+            <th class="r">금리(%)</th>
+            <th class="r">전일비(bp)</th>
+            <th class="r">등락률</th>
+          </tr></thead>
+          <tbody id="bondTable"><tr><td colspan="4" class="loading">로딩 중…</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- FX -->
+      <div class="sub-panel">
+        <div class="panel-head">💱 환율</div>
+        <table class="mkt-table">
+          <thead><tr>
+            <th>통화쌍</th>
+            <th class="r">환율</th>
+            <th class="r">전일비</th>
+            <th class="r">등락률</th>
+          </tr></thead>
+          <tbody id="fxTable"><tr><td colspan="4" class="loading">로딩 중…</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- Commodity -->
+      <div class="sub-panel">
+        <div class="panel-head">🛢 원자재</div>
+        <table class="mkt-table">
+          <thead><tr>
+            <th>원자재</th>
+            <th class="r">가격</th>
+            <th class="r">전일비</th>
+            <th class="r">등락률</th>
+          </tr></thead>
+          <tbody id="commodityTable"><tr><td colspan="4" class="loading">로딩 중…</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- Risk -->
+      <div class="sub-panel">
+        <div class="panel-head">⚠️ 리스크 지표</div>
+        <table class="mkt-table">
+          <thead><tr>
+            <th>지표</th>
+            <th class="r">현재</th>
+            <th class="r">전일비</th>
+            <th class="r">등락률</th>
+          </tr></thead>
+          <tbody id="riskTable"><tr><td colspan="4" class="loading">로딩 중…</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- Key Stocks -->
+      <div class="sub-panel">
+        <div class="panel-head">🏢 주요 종목</div>
+        <table class="mkt-table">
+          <thead><tr>
+            <th>종목</th>
+            <th class="r">주가</th>
+            <th class="r">전일비</th>
+            <th class="r">등락률</th>
+          </tr></thead>
+          <tbody id="stocksTable"><tr><td colspan="4" class="loading">로딩 중…</td></tr></tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ── RIGHT: Charts ── -->
+    <section class="panel panel-charts">
+
+      <div class="chart-card">
+        <div class="chart-label">KOSPI vs S&amp;P500</div>
+        <canvas id="chartKOSPI"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-label">미국 국채 금리 (10Y · 30Y)</div>
+        <canvas id="chartBond"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-label">USD / KRW 환율</div>
+        <canvas id="chartFX"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-label">달러 인덱스 (DXY)</div>
+        <canvas id="chartDXY"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-label">WTI 원유 ($/bbl)</div>
+        <canvas id="chartWTI"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-label">VIX 공포지수</div>
+        <canvas id="chartVIX"></canvas>
+      </div>
+
+    </section>
+
+  </div><!-- .dash-grid -->
+</main>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
